@@ -1,0 +1,15 @@
+# Powerpage Education
+
+> Powerpage Education Private Limited is an Indian education-technology company (incorporated 2025, Uttar Pradesh, India) that builds technology-led learning products that make knowledge more participatory, useful and rewarding.
+
+## Key facts
+- Legal name: Powerpage Education Private Limited
+- Founded: 2025, Uttar Pradesh, India
+- Focus: educational technology, mobile and electronic learning products, online quizzes, workshops and seminars
+- First product: Quiznaire, a quiz and knowledge-contribution platform
+
+## Links
+- [Company website](https://powerpageedu.com/): Overview, principles, product and FAQ
+- [Quiznaire](https://quiznaire.in): Subject-based quizzes and original question contributions
+- [Quiznaire Privacy Policy](https://quiznaire.in/privacy)
+- [Quiznaire Terms & Conditions](https://quiznaire.in/terms)

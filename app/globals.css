@@ -14,7 +14,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--cream); font-family: "DM Sans", sans-serif; }
+body { margin: 0; overflow-x: hidden; color: var(--ink); background-color: var(--cream); background-image: radial-gradient(rgba(16,38,61,.09) 1px, transparent 1px); background-size: 22px 22px; font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--gold); color: var(--navy); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
@@ -27,13 +29,14 @@ button { color: inherit; font: inherit; }
 .navLinks > a:not(.navCta) { padding-block: 9px; border-bottom: 2px solid transparent; }
 .navLinks > a:not(.navCta):hover { border-color: var(--navy); }
 .navCta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; border-radius: 999px; font-weight: 800; }
-.navCta { padding: 13px 18px; color: white; background: var(--navy); }
+.navCta { padding: 13px 18px; color: white; background: var(--navy); transition: background .18s, transform .18s; }
+.navCta:hover { background: var(--coral); transform: translateY(-2px); }
 .menuButton { display: none; border: 0; background: none; font-size: 26px; cursor: pointer; }
 .hero { min-height: 720px; padding-block: 80px 100px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 60px; }
 .eyebrow, .sectionLabel { text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 800; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
 .eyebrow span { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); }
-h1, h2 { margin: 0; font: 900 .86 "League Spartan"; letter-spacing: -4px; }
+h1, h2 { margin: 0; font-family: "League Spartan", sans-serif; font-weight: 900; line-height: .9; letter-spacing: -3px; text-wrap: balance; }
 h1 { font-size: clamp(66px, 7.6vw, 108px); }
 h1 em, h2 em { color: var(--coral); font-style: normal; }
 .heroCopy > p { max-width: 520px; margin: 34px 0 30px; color: #4f5c6a; font-size: 18px; line-height: 1.7; }
@@ -65,8 +68,9 @@ h1 em, h2 em { color: var(--coral); font-style: normal; }
 .statement h2, .sectionHeading h2, .product h2, .scope h2, .closing h2 { font-size: clamp(56px, 7vw, 92px); }
 .statementGrid > div:last-child > p { max-width: 760px; color: #566170; font-size: 19px; line-height: 1.75; }
 .factStrip { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 90px; border-block: 2px solid var(--navy); }
-.factStrip div { display: grid; gap: 8px; padding: 28px 22px; border-right: 1px solid #b6bdc2; }
+.factStrip div { transition: background .2s; display: grid; gap: 8px; padding: 28px 22px; border-right: 1px solid #b6bdc2; }
 .factStrip div:last-child { border: 0; }
+.factStrip div:hover { background: rgba(246,196,83,.25); }
 .factStrip strong { font: 900 30px "League Spartan"; }
 .factStrip span { color: var(--muted); font-size: 12px; }
 .approach { padding-block: 130px; color: white; background: var(--navy); }
@@ -75,7 +79,8 @@ h1 em, h2 em { color: var(--coral); font-style: normal; }
 .sectionHeading h2 em { color: var(--gold); }
 .sectionHeading > p { color: #b8c0ca; line-height: 1.7; }
 .principleGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 80px; }
-.principleGrid article { min-height: 290px; padding: 30px; border: 1px solid #547087; background: var(--navy-soft); }
+.principleGrid article { min-height: 290px; padding: 30px; border: 1px solid #547087; background: var(--navy-soft); transition: transform .25s, border-color .25s, background .25s; }
+.principleGrid article:hover { transform: translateY(-8px); border-color: var(--gold); background: #1c4262; }
 .principleGrid article > span { color: var(--gold); font: 800 13px "League Spartan"; }
 .principleGrid h3 { margin: 65px 0 16px; font: 800 28px "League Spartan"; }
 .principleGrid p { color: #bbc6cf; font-size: 14px; line-height: 1.7; }
@@ -109,6 +114,36 @@ h1 em, h2 em { color: var(--coral); font-style: normal; }
 .closing h2 em { color: white; }
 .closing p { max-width: 520px; margin: 30px auto; font-size: 18px; }
 .burst { display: inline-grid; place-items: center; width: 82px; height: 82px; margin-bottom: 26px; border: 2px solid var(--navy); border-radius: 50%; background: var(--gold); font: 900 12px/1.1 "League Spartan"; transform: rotate(-8deg); }
+.marquee { overflow: hidden; border-block: 2px solid var(--navy); background: var(--gold); color: var(--navy); }
+.marqueeTrack { display: flex; width: max-content; animation: scroll 32s linear infinite; }
+.marqueeTrack span { padding: 16px 28px; font: 900 22px/1 "League Spartan"; letter-spacing: 1px; white-space: nowrap; }
+.marqueeTrack span:nth-child(even) { color: var(--coral); }
+.marquee:hover .marqueeTrack { animation-play-state: paused; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+@keyframes floatA { 0%,100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-12px); } }
+@keyframes floatB { 0%,100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(8deg) translateY(10px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.ideaCard { animation: floatA 6s ease-in-out infinite; }
+.signalCard { animation: floatB 7s ease-in-out infinite; }
+.spark { animation: spin 14s linear infinite; }
+.orbit { animation: spin 40s linear infinite; }
+.heroCopy > * { animation: rise .7s both; }
+.heroCopy > :nth-child(2) { animation-delay: .1s; }
+.heroCopy > :nth-child(3) { animation-delay: .2s; }
+.heroCopy > :nth-child(4) { animation-delay: .3s; }
+.heroCanvas { box-shadow: 12px 12px 0 var(--navy); }
+.productVisual, .scope .sectionLabel { box-shadow: none; }
+.closing .button { background: var(--navy); color: white; }
+.faq { padding-block: 120px; }
+.faq h2 { margin-block: 14px 50px; font-size: clamp(48px, 6vw, 80px); }
+.faqList { border-top: 2px solid var(--navy); max-width: 860px; }
+.faqList details { border-bottom: 1px solid #c8c2b7; }
+.faqList summary { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font: 800 22px/1.2 "League Spartan"; }
+.faqList summary::-webkit-details-marker { display: none; }
+.faqList summary:after { content: "+"; color: var(--coral); font-size: 28px; line-height: 1; transition: transform .2s; }
+.faqList details[open] summary:after { transform: rotate(45deg); }
+.faqList p { margin: 0 0 24px; max-width: 720px; color: #4f5c6a; font-size: 17px; line-height: 1.7; }
 .footer { padding-block: 75px 35px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; }
 .footer > div:not(.footerBrand) { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
 .footer strong { margin-bottom: 7px; }
@@ -181,5 +216,5 @@ h1 em, h2 em { color: var(--coral); font-style: normal; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *:before, *:after { animation: none !important; transition-duration: .01ms !important; }
 }

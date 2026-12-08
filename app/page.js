@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import powerpageLogo from "../public/powerpage-logo.png";
 import quiznaireLogo from "../public/quiznaire-logo.png";
+import { faqs } from "./faq";
 
 const principles = [
   {
@@ -48,6 +49,20 @@ export default function Home() {
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
       <nav className="nav shell" aria-label="Primary navigation">
         <Brand />
         <button
@@ -98,6 +113,16 @@ export default function Home() {
           <div className="spark">✦</div>
         </div>
       </section>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marqueeTrack">
+          {[...Array(2)].flatMap((_, k) =>
+            ["LEARN", "PARTICIPATE", "CONTRIBUTE", "GROW", "QUESTION EVERYTHING"].map((w) => (
+              <span key={`${k}-${w}`}>{w} ✦</span>
+            ))
+          )}
+        </div>
+      </div>
 
       <section className="statement" id="company">
         <div className="shell statementGrid">
@@ -187,6 +212,19 @@ export default function Home() {
             seminars. Quiznaire is the first expression of that ambition—not
             the limit of it.
           </p>
+        </div>
+      </section>
+
+      <section className="faq shell" id="faq">
+        <span className="sectionLabel">Quick answers</span>
+        <h2>FREQUENTLY <em>ASKED.</em></h2>
+        <div className="faqList">
+          {faqs.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
