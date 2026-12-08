@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import powerpageLogo from "../public/powerpage-logo.png";
 import quiznaireLogo from "../public/quiznaire-logo.png";
 import { faqs } from "./faq";
@@ -46,6 +46,32 @@ function Arrow() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const root = document.documentElement;
+    root.classList.add("revealReady");
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+      root.classList.remove("revealReady");
+    };
+  }, []);
 
   return (
     <main id="top">
@@ -63,6 +89,7 @@ export default function Home() {
           }),
         }}
       />
+      <header className={`topbar ${scrolled ? "scrolled" : ""}`}>
       <nav className="nav shell" aria-label="Primary navigation">
         <Brand />
         <button
@@ -81,6 +108,7 @@ export default function Home() {
           <a className="navCta" href="https://quiznaire.in">Visit Quiznaire <Arrow /></a>
         </div>
       </nav>
+      </header>
 
       <section className="hero shell">
         <div className="heroCopy">
@@ -110,6 +138,8 @@ export default function Home() {
             <strong>01</strong>
             <small>product in motion</small>
           </div>
+          <div className="heroGlow" />
+          <Image className="heroLogo" src={powerpageLogo} alt="" width={210} height={188} />
           <div className="spark">✦</div>
         </div>
       </section>
@@ -125,7 +155,7 @@ export default function Home() {
       </div>
 
       <section className="statement" id="company">
-        <div className="shell statementGrid">
+        <div className="shell statementGrid" data-reveal>
           <div>
             <span className="sectionLabel">Who we are</span>
             <p className="sideNote">An education company<br />with a product mindset.</p>
@@ -140,7 +170,7 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <div className="factStrip shell">
+        <div className="factStrip shell" data-reveal>
           <div><strong>2025</strong><span>Incorporated</span></div>
           <div><strong>UP, INDIA</strong><span>Company origin</span></div>
           <div><strong>01</strong><span>Product launched</span></div>
@@ -150,12 +180,12 @@ export default function Home() {
 
       <section className="approach" id="approach">
         <div className="shell">
-          <div className="sectionHeading">
+          <div className="sectionHeading" data-reveal>
             <span className="sectionLabel light">How we build</span>
             <h2>OUR OPERATING<br /><em>PRINCIPLES.</em></h2>
             <p>Simple beliefs that keep our products grounded in usefulness and trust.</p>
           </div>
-          <div className="principleGrid">
+          <div className="principleGrid" data-reveal>
             {principles.map((item) => (
               <article key={item.number}>
                 <span>{item.number}</span>
@@ -168,7 +198,7 @@ export default function Home() {
       </section>
 
       <section className="product shell" id="product">
-        <div className="productIntro">
+        <div className="productIntro" data-reveal>
           <span className="sectionLabel">Our first product</span>
           <h2>MEET<br /><em>QUIZNAIRE.</em></h2>
           <p>
@@ -186,14 +216,18 @@ export default function Home() {
           </a>
         </div>
 
-        <div className="productVisual">
+        <div className="productVisual" data-reveal>
           <div className="productWindow">
             <div className="windowBar"><i /><i /><i /><span>quiznaire.in</span></div>
             <div className="windowBody">
               <Image src={quiznaireLogo} alt="" />
               <span>QUIZNAIRE</span>
               <h3>KNOW IT.<br /><em>SHOW IT.</em></h3>
-              <div className="answer"><b>A</b> Speed <strong>✓</strong></div>
+              <div className="quizMeta"><span>Question 3 of 10</span><div className="bar"><i /></div></div>
+              <p className="quizQ">Which planet has the shortest day?</p>
+              <div className="answer"><b>A</b> Jupiter <strong>✓</strong></div>
+              <div className="answer wrong"><b>B</b> Mars</div>
+              <div className="answer wrong"><b>C</b> Venus</div>
             </div>
           </div>
           <span className="productTag">A POWERPAGE<br />EDUCATION PRODUCT</span>
@@ -201,7 +235,7 @@ export default function Home() {
       </section>
 
       <section className="scope">
-        <div className="shell scopeGrid">
+        <div className="shell scopeGrid" data-reveal>
           <div>
             <span className="sectionLabel">Built to grow</span>
             <h2>ONE COMPANY.<br />A WIDER <em>CANVAS.</em></h2>
@@ -218,7 +252,7 @@ export default function Home() {
       <section className="faq shell" id="faq">
         <span className="sectionLabel">Quick answers</span>
         <h2>FREQUENTLY <em>ASKED.</em></h2>
-        <div className="faqList">
+        <div className="faqList" data-reveal>
           {faqs.map((item) => (
             <details key={item.q}>
               <summary>{item.q}</summary>
